@@ -1,5 +1,5 @@
 // Offline cache for /games/. Bump VERSION whenever any file below changes.
-const VERSION = 'games-v20';
+const VERSION = 'games-v21';
 const FILES = [
   '/games/',
   '/games/index.html',
@@ -24,6 +24,8 @@ const FILES = [
   '/games/cardboard-garage.html',
   '/games/food.html',
   '/games/garage.html',
+  '/games/spiderman-garage/',
+  '/games/spiderman-garage/index.html',
   '/games/animal-colors/',
   '/games/animal-colors/index.html',
   '/games/animal-colors/black-animals.jpg',
