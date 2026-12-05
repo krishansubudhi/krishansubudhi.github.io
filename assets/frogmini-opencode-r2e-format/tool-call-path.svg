@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="860" height="420" rx="14" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#222">Run 1: Ollama's qwen3-coder parser (0/11)</text>
+  <rect x="30" y="60" width="170" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="115" y="101" font-size="17" text-anchor="middle" fill="#222">OpenCode</text>
+  <rect x="345" y="60" width="170" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="430" y="92" font-size="17" text-anchor="middle" fill="#222">Ollama</text>
+  <text x="430" y="114" font-size="13" text-anchor="middle" fill="#555">template + parser</text>
+  <rect x="660" y="60" width="170" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="745" y="92" font-size="17" text-anchor="middle" fill="#222">FrogMini 14B</text>
+  <text x="745" y="114" font-size="13" text-anchor="middle" fill="#555">Q4_K_M GGUF</text>
+  <line x1="200" y1="85" x2="343" y2="85" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="515" y1="85" x2="658" y2="85" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="658" y1="110" x2="517" y2="110" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="343" y1="110" x2="202" y2="110" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <circle cx="272" cy="110" r="14" fill="#c0392b"/>
+  <text x="272" y="116" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">✕</text>
+  <text x="30" y="165" font-size="14" fill="#c0392b">Most calls never parsed; the rest kept padding, so a path arrived as "  hello.txt\n  ".</text>
+  <text x="30" y="185" font-size="14" fill="#c0392b">The tool call came back as plain text and OpenCode never ran it.</text>
+
+  <line x1="30" y1="210" x2="830" y2="210" stroke="#ddd"/>
+
+  <text x="30" y="245" font-size="20" font-weight="bold" fill="#222">Run 2: a small proxy in R2E-Gym's format (4/11)</text>
+  <rect x="30" y="265" width="150" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="105" y="306" font-size="17" text-anchor="middle" fill="#222">OpenCode</text>
+  <rect x="235" y="265" width="210" height="70" rx="10" fill="#eaf7ee" stroke="#2e8b57"/>
+  <text x="340" y="297" font-size="17" text-anchor="middle" fill="#222">Proxy</text>
+  <text x="340" y="319" font-size="13" text-anchor="middle" fill="#555">R2E prompt, R2E parsing</text>
+  <rect x="500" y="265" width="140" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="570" y="297" font-size="17" text-anchor="middle" fill="#222">Ollama</text>
+  <text x="570" y="319" font-size="13" text-anchor="middle" fill="#555">raw ChatML</text>
+  <rect x="690" y="265" width="140" height="70" rx="10" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="760" y="306" font-size="17" text-anchor="middle" fill="#222">FrogMini 14B</text>
+  <line x1="180" y1="290" x2="233" y2="290" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="445" y1="290" x2="498" y2="290" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="640" y1="290" x2="688" y2="290" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="688" y1="315" x2="642" y2="315" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="498" y1="315" x2="447" y2="315" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="233" y1="315" x2="182" y2="315" stroke="#2e8b57" stroke-width="2" marker-end="url(#a)"/>
+  <text x="30" y="370" font-size="14" fill="#2e8b57">Stops on &lt;/function&gt;, parses the first block R2E's way, strips the padding,</text>
+  <text x="30" y="390" font-size="14" fill="#2e8b57">and runs each call as one OpenCode bash command with R2E's observation format.</text>
+</svg>

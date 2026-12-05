@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="760" height="300" rx="14" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#222">Tasks passed out of 11</text>
+  <g font-size="16" fill="#222">
+    <text x="30" y="98">FrogMini, run 1</text>
+    <text x="30" y="113" font-size="13" fill="#666">Ollama parser</text>
+    <text x="30" y="168">FrogMini, run 2</text>
+    <text x="30" y="183" font-size="13" fill="#666">R2E format proxy</text>
+    <text x="30" y="238">Qwen 3.8 27B</text>
+    <text x="30" y="253" font-size="13" fill="#666">OpenCode's normal tools</text>
+  </g>
+  <line x1="220" y1="70" x2="220" y2="270" stroke="#999"/>
+  <rect x="220" y="80" width="0" height="36" fill="#9aa7b8"/>
+  <text x="230" y="104" font-size="16" font-weight="bold" fill="#222">0</text>
+  <rect x="220" y="150" width="181.8" height="36" rx="3" fill="#2e8b57"/>
+  <text x="411" y="174" font-size="16" font-weight="bold" fill="#222">4</text>
+  <rect x="220" y="220" width="454.5" height="36" rx="3" fill="#4a6fa5"/>
+  <text x="684" y="244" font-size="16" font-weight="bold" fill="#222">10</text>
+  <line x1="720" y1="70" x2="720" y2="270" stroke="#ccc" stroke-dasharray="4 4"/>
+  <text x="720" y="288" font-size="12" text-anchor="middle" fill="#666">11</text>
+  <text x="220" y="288" font-size="12" text-anchor="middle" fill="#666">0</text>
+</svg>
