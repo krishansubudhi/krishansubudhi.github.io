@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="760" height="360" rx="14" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#222">Same repo, same config, two different programs</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <!-- my CI -->
+  <rect x="30" y="70" width="190" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="125" y="98" text-anchor="middle" font-size="15" fill="#222">My own CI</text>
+  <text x="125" y="120" text-anchor="middle" font-size="14" font-family="Menlo, monospace" fill="#333">uses: ./</text>
+  <line x1="220" y1="105" x2="290" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="295" y="70" width="190" height="70" rx="8" fill="#f4f4f4" stroke="#888"/>
+  <text x="390" y="98" text-anchor="middle" font-size="15" fill="#222">Checked-out code</text>
+  <text x="390" y="120" text-anchor="middle" font-size="14" fill="#333">0.3.0, counts tokens</text>
+  <line x1="485" y1="105" x2="555" y2="105" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="560" y="70" width="170" height="70" rx="8" fill="#e9f7ec" stroke="#3a9a52"/>
+  <text x="645" y="98" text-anchor="middle" font-size="15" fill="#222">Real check</text>
+  <text x="645" y="120" text-anchor="middle" font-size="14" fill="#333">12,576 / 12,588</text>
+  <!-- users -->
+  <rect x="30" y="200" width="190" height="70" rx="8" fill="#eef4ff" stroke="#4a78c2"/>
+  <text x="125" y="228" text-anchor="middle" font-size="15" fill="#222">Users' workflows</text>
+  <text x="125" y="250" text-anchor="middle" font-size="14" font-family="Menlo, monospace" fill="#333">uses: ...@v0</text>
+  <line x1="220" y1="235" x2="290" y2="235" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="295" y="200" width="190" height="70" rx="8" fill="#fff1f0" stroke="#c94a3f"/>
+  <text x="390" y="228" text-anchor="middle" font-size="15" fill="#222">v0 tag, never moved</text>
+  <text x="390" y="250" text-anchor="middle" font-size="14" fill="#333">0.2.2, counts lines</text>
+  <line x1="485" y1="235" x2="555" y2="235" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="560" y="200" width="170" height="70" rx="8" fill="#fff1f0" stroke="#c94a3f"/>
+  <text x="645" y="228" text-anchor="middle" font-size="15" fill="#222">Check that can't fail</text>
+  <text x="645" y="250" text-anchor="middle" font-size="14" fill="#333">1,279 / 12,588</text>
+  <text x="380" y="320" text-anchor="middle" font-size="14" fill="#555">Both runs printed "ok". Only the top one was measuring tokens.</text>
+</svg>

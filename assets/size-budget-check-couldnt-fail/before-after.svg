@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="760" height="300" rx="14" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#222">Source group on ratchet's own repo, ceiling 12,588</text>
+  <!-- bar track width 520 = 12,588 -->
+  <text x="40" y="95" font-size="15" fill="#222">0.2.2 (what @v0 ran)</text>
+  <rect x="200" y="78" width="520" height="26" rx="4" fill="#f1f1f1" stroke="#bbb"/>
+  <rect x="200" y="78" width="53" height="26" rx="4" fill="#c94a3f"/>
+  <text x="262" y="96" font-size="14" fill="#333">1,279 lines read as if they were tokens</text>
+  <text x="40" y="175" font-size="15" fill="#222">0.3.0 (after the fix)</text>
+  <rect x="200" y="158" width="520" height="26" rx="4" fill="#f1f1f1" stroke="#bbb"/>
+  <rect x="200" y="158" width="519.5" height="26" rx="4" fill="#3a9a52"/>
+  <text x="460" y="176" text-anchor="middle" font-size="14" fill="#ffffff">12,576 tokens</text>
+  <line x1="720" y1="66" x2="720" y2="200" stroke="#222" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="720" y="220" text-anchor="middle" font-size="13" fill="#222">ceiling</text>
+  <text x="380" y="265" text-anchor="middle" font-size="14" fill="#555">Under 0.2.2 the code had to grow almost tenfold before the check would go red.</text>
+</svg>
