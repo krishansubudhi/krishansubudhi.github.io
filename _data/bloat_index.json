@@ -291,5 +291,5 @@
    "group": "AI tool"
   }
  ],
- "note": "Checked by hand on 2026-12-13: the packages/ growth in opencode and vercel/ai is code people maintain, not generated API clients or bundles. In opencode, packages/cli-rs (a new Rust CLI) grew +339,663 lines, packages/core +323,060 and packages/app +320,063, and 709,762 of its 1,912,209 lines are tests. Its translation tables (164,783 lines) and files with a generated header (31,513) used to be counted and are now left out, which took its growth from +2006% to +1857%. In vercel/ai, packages/ai grew +135,982, packages/openai +51,662 and packages/google +48,818; the new rules removed 17,480 lines there."
+ "note": "Checked by hand on 2026-12-13: the packages/ growth in opencode and vercel/ai is code people maintain, not generated API clients or bundles. In opencode, packages/cli-rs (a new Rust CLI) grew +339,663 lines, packages/core +323,060 and packages/app +320,063, and at the commit checked that day 709,762 of its lines were tests. Its translation tables (164,783 lines) and files with a generated header (31,513) used to be counted and are now left out; at that commit this took 149 points off its growth, which was +2006% under the old rules. In vercel/ai, packages/ai grew +135,982, packages/openai +51,662 and packages/google +48,818; the new rules removed 17,480 lines there."
 }
