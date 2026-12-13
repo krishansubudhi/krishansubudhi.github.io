@@ -29,9 +29,9 @@
   {
    "repo": "BerriAI/litellm",
    "url": "https://github.com/BerriAI/litellm",
-   "old_commit": "17ce970d99d7",
+   "old_commit": "802a343fdb02",
    "new_commit": "9b4090d00ad6",
-   "lines_then": 904497,
+   "lines_then": 904491,
    "lines_now": 5162220,
    "growth_pct": 470.7,
    "top_dir": "tests/unit/",
