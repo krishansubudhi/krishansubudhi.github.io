@@ -5,17 +5,36 @@
 
 RATCHET_SCRIPT is scripts/code_growth.py from github.com/krishansubudhi/ratchet.
 Which files count and how lines are counted come from that script (counts(),
-MAX_BYTES and its line rule), so this file only decides the two dates, how to
-fetch them cheaply, and which directory grew most. Stdlib and git only.
+MAX_BYTES and its line rule). This file adds two skip rules (generated headers,
+translation and fixture directories) and decides the two dates, how to fetch
+them cheaply, and which directory grew most. Stdlib and git only.
 """
 
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 from datetime import date, timedelta
+
+# Extra rules on top of code_growth.counts(): a generated header in the first
+# 10 lines, and translation tables or test fixtures by directory name.
+GEN = re.compile(
+    r"@generated|do not edit|auto-?generated|automatically generated"
+    r"|^\W*generated (by|from)\b|\b(file|code) (is |was )?(auto-?)?generated\b",
+    re.I,
+)
+SKIP_DIRS = {"i18n", "l10n", "locale", "locales", "__fixtures__"}
+
+
+def generated(body):
+    return any(GEN.search(l) for l in body.decode("utf-8", "replace").splitlines()[:10])
+
+
+def extra_skip(path):
+    return any(d in SKIP_DIRS for d in path.lower().split("/")[:-1])
 
 
 def load(path):
@@ -40,7 +59,8 @@ def lines(body):
 
 
 def tree(cg, repo, sha):
-    """{path: lines} for every file the ratchet script counts at sha."""
+    """{path: lines} for every file the ratchet script counts at sha, minus
+    generated files and skipped directories."""
     files = {}
     for rec in git(repo, "ls-tree", "-r", "-l", "-z", sha).split(b"\0"):
         if not rec:
@@ -48,16 +68,23 @@ def tree(cg, repo, sha):
         meta, _, path = rec.partition(b"\t")
         m = meta.split()
         path = path.decode("utf-8", "replace")
-        if m[1] == b"blob" and m[3] != b"-" and int(m[3]) <= cg.MAX_BYTES and cg.counts(path):
+        if (
+            m[1] == b"blob"
+            and m[3] != b"-"
+            and int(m[3]) <= cg.MAX_BYTES
+            and cg.counts(path)
+            and not extra_skip(path)
+        ):
             files[path] = m[2].decode()
     out = git(repo, "cat-file", "--batch", data="".join(b + "\n" for b in set(files.values())).encode())
     size, i = {}, 0
     while i < len(out):
         nl = out.index(b"\n", i)
         oid, _kind, n = out[i:nl].split()
-        size[oid.decode()] = lines(out[nl + 1 : nl + 1 + int(n)])
+        body = out[nl + 1 : nl + 1 + int(n)]
+        size[oid.decode()] = (lines(body), generated(body))
         i = nl + int(n) + 2
-    return {p: size[b] for p, b in files.items()}
+    return {p: size[b][0] for p, b in files.items() if not size[b][1]}
 
 
 def top_dir(old, new):
