@@ -60,7 +60,16 @@ jobs:
             exit 0
           fi
           git commit -m "Bloat Index: weekly recount $(date -u +%F)"
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase && git push; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "push failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep 5
+          done
           # A push made with the job token does not trigger other workflows,
           # so start the Pages build explicitly.
           gh workflow run pages-deploy.yml --ref "${GITHUB_REF_NAME}"
