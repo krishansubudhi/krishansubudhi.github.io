@@ -14,15 +14,18 @@ It is recounted every week.
 **Last updated: {{ d.updated }}** (compared with the last commit before {{ d.since }}).
 
 <style>
+  /* The theme sets nowrap and 1rem padding on every table cell; these rules
+     are scoped to this one table and need !important to win. */
   .bi { width: 100%; font-variant-numeric: tabular-nums; }
-  .bi td, .bi th { padding: .45rem .5rem; vertical-align: top; }
-  .bi .n { text-align: right; white-space: nowrap; }
-  .bi .repo a { overflow-wrap: anywhere; }
+  .bi td, .bi th { padding: .45rem .5rem !important; vertical-align: top; }
+  .bi .n { text-align: right; white-space: nowrap !important; }
+  .bi .repo { white-space: normal !important; }
+  .bi .repo a, .bi .sub code { overflow-wrap: anywhere; white-space: normal !important; }
   .bi .sub, .bi .s { display: none; }
-  .bi .sub { font-size: .8em; opacity: .75; overflow-wrap: anywhere; }
+  .bi .sub { font-size: .8em; opacity: .75; }
   @media (max-width: 576px) {
     .bi { font-size: .82rem; }
-    .bi td, .bi th { padding: .4rem .25rem; }
+    .bi td, .bi th { padding: .4rem .25rem !important; }
     .bi .dir, .bi .f { display: none; }
     .bi .s { display: inline; }
     .bi .sub { display: block; }
