@@ -139,6 +139,11 @@ literals moved there from a JSON file), the rest of the dashboard's
 span, hand-written litellm went from 293,512 lines at 2025-01 (nothing
 excluded) to 4,625,135 today: +1476%, against +1492% in the table.
 
+The [weekly numbers](#this-weeks-numbers) at the end of this post use the
+same counting script over a rolling year (2025-12-13 to 2026-12-13 as of
+writing), which is why their litellm and codex figures differ from the ones
+here; they also leave out generated headers and translation tables.
+
 So the suspicion was wrong, and the table's figures stand. Where the
 growth went:
 
