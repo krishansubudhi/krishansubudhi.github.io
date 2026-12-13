@@ -11,7 +11,8 @@
    "lines_now": 1912280,
    "growth_pct": 1856.7,
    "top_dir": "packages/",
-   "top_dir_growth": 1807035
+   "top_dir_growth": 1807035,
+   "group": "AI tool"
   },
   {
    "repo": "openai/codex",
@@ -22,7 +23,8 @@
    "lines_now": 2698504,
    "growth_pct": 993.9,
    "top_dir": "codex-rs/",
-   "top_dir_growth": 2404116
+   "top_dir_growth": 2404116,
+   "group": "AI tool"
   },
   {
    "repo": "BerriAI/litellm",
@@ -33,7 +35,8 @@
    "lines_now": 5162220,
    "growth_pct": 470.7,
    "top_dir": "tests/unit/",
-   "top_dir_growth": 2050889
+   "top_dir_growth": 2050889,
+   "group": "AI tool"
   },
   {
    "repo": "vercel/ai",
@@ -44,7 +47,8 @@
    "lines_now": 1098035,
    "growth_pct": 333.0,
    "top_dir": "packages/",
-   "top_dir_growth": 828189
+   "top_dir_growth": 828189,
+   "group": "AI tool"
   },
   {
    "repo": "cline/cline",
@@ -55,7 +59,8 @@
    "lines_now": 721925,
    "growth_pct": 253.9,
    "top_dir": "sdk/packages/core/",
-   "top_dir_growth": 241984
+   "top_dir_growth": 241984,
+   "group": "AI tool"
   },
   {
    "repo": "crewAIInc/crewAI",
@@ -66,7 +71,8 @@
    "lines_now": 443564,
    "growth_pct": 194.6,
    "top_dir": "lib/crewai/tests/",
-   "top_dir_growth": 108098
+   "top_dir_growth": 108098,
+   "group": "AI tool"
   },
   {
    "repo": "google-gemini/gemini-cli",
@@ -77,7 +83,8 @@
    "lines_now": 779326,
    "growth_pct": 144.2,
    "top_dir": "packages/",
-   "top_dir_growth": 423169
+   "top_dir_growth": 423169,
+   "group": "AI tool"
   },
   {
    "repo": "open-webui/open-webui",
@@ -88,7 +95,8 @@
    "lines_now": 412161,
    "growth_pct": 135.9,
    "top_dir": "src/lib/components/",
-   "top_dir_growth": 124935
+   "top_dir_growth": 124935,
+   "group": "AI tool"
   },
   {
    "repo": "ollama/ollama",
@@ -99,7 +107,8 @@
    "lines_now": 493103,
    "growth_pct": 69.3,
    "top_dir": "mlxrunner/model/",
-   "top_dir_growth": 75611
+   "top_dir_growth": 75611,
+   "group": "AI tool"
   },
   {
    "repo": "astral-sh/ruff",
@@ -110,7 +119,8 @@
    "lines_now": 854564,
    "growth_pct": 57.9,
    "top_dir": "crates/",
-   "top_dir_growth": 305239
+   "top_dir_growth": 305239,
+   "group": "control"
   },
   {
    "repo": "langchain-ai/langchain",
@@ -121,7 +131,8 @@
    "lines_now": 428271,
    "growth_pct": 38.5,
    "top_dir": "libs/",
-   "top_dir_growth": 118405
+   "top_dir_growth": 118405,
+   "group": "AI tool"
   },
   {
    "repo": "junegunn/fzf",
@@ -132,7 +143,8 @@
    "lines_now": 45172,
    "growth_pct": 31.0,
    "top_dir": "src/",
-   "top_dir_growth": 7528
+   "top_dir_growth": 7528,
+   "group": "control"
   },
   {
    "repo": "redis/redis",
@@ -143,7 +155,8 @@
    "lines_now": 248884,
    "growth_pct": 30.0,
    "top_dir": "src/",
-   "top_dir_growth": 50045
+   "top_dir_growth": 50045,
+   "group": "control"
   },
   {
    "repo": "fastapi/fastapi",
@@ -154,7 +167,8 @@
    "lines_now": 137099,
    "growth_pct": 20.0,
    "top_dir": "tests/",
-   "top_dir_growth": 27960
+   "top_dir_growth": 27960,
+   "group": "control"
   },
   {
    "repo": "tokio-rs/tokio",
@@ -165,7 +179,8 @@
    "lines_now": 190400,
    "growth_pct": 15.3,
    "top_dir": "tokio/",
-   "top_dir_growth": 19288
+   "top_dir_growth": 19288,
+   "group": "control"
   },
   {
    "repo": "gin-gonic/gin",
@@ -176,7 +191,8 @@
    "lines_now": 25598,
    "growth_pct": 14.6,
    "top_dir": "binding/",
-   "top_dir_growth": 719
+   "top_dir_growth": 719,
+   "group": "control"
   },
   {
    "repo": "BurntSushi/ripgrep",
@@ -187,7 +203,8 @@
    "lines_now": 58632,
    "growth_pct": 12.0,
    "top_dir": "crates/ignore/src/",
-   "top_dir_growth": 2729
+   "top_dir_growth": 2729,
+   "group": "control"
   },
   {
    "repo": "sqlite/sqlite",
@@ -198,7 +215,8 @@
    "lines_now": 477393,
    "growth_pct": 9.0,
    "top_dir": "ext/vec1/",
-   "top_dir_growth": 14211
+   "top_dir_growth": 14211,
+   "group": "control"
   },
   {
    "repo": "psf/requests",
@@ -209,7 +227,8 @@
    "lines_now": 11561,
    "growth_pct": 7.3,
    "top_dir": "src/requests/",
-   "top_dir_growth": 771
+   "top_dir_growth": 771,
+   "group": "control"
   },
   {
    "repo": "django/django",
@@ -220,7 +239,8 @@
    "lines_now": 531330,
    "growth_pct": 5.6,
    "top_dir": "tests/",
-   "top_dir_growth": 19435
+   "top_dir_growth": 19435,
+   "group": "control"
   },
   {
    "repo": "expressjs/express",
@@ -231,7 +251,8 @@
    "lines_now": 19912,
    "growth_pct": 4.1,
    "top_dir": "test/",
-   "top_dir_growth": 803
+   "top_dir_growth": 803,
+   "group": "control"
   },
   {
    "repo": "continuedev/continue",
@@ -242,7 +263,8 @@
    "lines_now": 311117,
    "growth_pct": 1.3,
    "top_dir": "packages/openai-adapters/src/",
-   "top_dir_growth": 3405
+   "top_dir_growth": 3405,
+   "group": "AI tool"
   },
   {
    "repo": "pallets/flask",
@@ -253,7 +275,8 @@
    "lines_now": 17530,
    "growth_pct": 0.9,
    "top_dir": "src/flask/",
-   "top_dir_growth": 163
+   "top_dir_growth": 163,
+   "group": "control"
   },
   {
    "repo": "Aider-AI/aider",
@@ -264,7 +287,8 @@
    "lines_now": 38469,
    "growth_pct": 0.4,
    "top_dir": "aider/",
-   "top_dir_growth": 88
+   "top_dir_growth": 88,
+   "group": "AI tool"
   }
  ],
  "note": "Checked by hand on 2026-12-13: the packages/ growth in opencode and vercel/ai is code people maintain, not generated API clients or bundles. In opencode, packages/cli-rs (a new Rust CLI) grew +339,663 lines, packages/core +323,060 and packages/app +320,063, and 709,762 of its 1,912,209 lines are tests. Its translation tables (164,783 lines) and files with a generated header (31,513) used to be counted and are now left out, which took its growth from +2006% to +1857%. In vercel/ai, packages/ai grew +135,982, packages/openai +51,662 and packages/google +48,818; the new rules removed 17,480 lines there."

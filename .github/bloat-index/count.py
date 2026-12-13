@@ -155,6 +155,8 @@ def main(script, repos_file, out_path):
         rows.append(measure(cg, url, since))
         print("  ", rows[-1], flush=True)
     rows.sort(key=lambda r: (r["growth_pct"] is None, -(r["growth_pct"] or 0)))
+    for r in rows:  # same groups as the report's chart
+        r["group"] = "AI tool" if r["repo"].split("/")[1] in cg.AI else "control"
     data = {"updated": today.isoformat(), "since": since, "repos": rows}
     with open(out_path, "w") as f:
         json.dump(data, f, indent=1)
