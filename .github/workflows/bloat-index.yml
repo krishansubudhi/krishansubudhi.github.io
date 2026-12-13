@@ -1,0 +1,66 @@
+name: "Bloat Index refresh"
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      ratchet_ref:
+        description: "ratchet commit to take scripts/code_growth.py from (the one docs/code-growth.md on ratchet main names)"
+        default: 94f2a9b
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bloat-index
+  cancel-in-progress: false
+
+jobs:
+  recount:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@v7
+
+      - name: Fetch the counting script from ratchet
+        env:
+          REF: ${{ inputs.ratchet_ref || '94f2a9b' }}
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/code_growth.py" \
+            "https://raw.githubusercontent.com/krishansubudhi/ratchet/$REF/scripts/code_growth.py"
+          sha256sum "$RUNNER_TEMP/code_growth.py"
+
+      - name: Recount
+        run: |
+          python3 .github/bloat-index/count.py "$RUNNER_TEMP/code_growth.py" \
+            .github/bloat-index/repos.txt _data/bloat_index.json.new
+          # Keep the hand-written note (if any) across refreshes.
+          python3 - <<'EOF'
+          import json
+          old = json.load(open("_data/bloat_index.json"))
+          new = json.load(open("_data/bloat_index.json.new"))
+          if old.get("note"):
+              new["note"] = old["note"]
+          json.dump(new, open("_data/bloat_index.json", "w"), indent=1)
+          open("_data/bloat_index.json", "a").write("\n")
+          EOF
+          rm _data/bloat_index.json.new
+
+      - name: Commit data and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Krishan Subudhi"
+          git config user.email "krishansubudhi@users.noreply.github.com"
+          git add _data/bloat_index.json
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "Bloat Index: weekly recount $(date -u +%F)"
+          git push
+          # A push made with the job token does not trigger other workflows,
+          # so start the Pages build explicitly.
+          gh workflow run pages-deploy.yml --ref "${GITHUB_REF_NAME}"
