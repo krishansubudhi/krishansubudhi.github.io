@@ -13,10 +13,41 @@ It is recounted every week.
 
 **Last updated: {{ d.updated }}** (compared with the last commit before {{ d.since }}).
 
-| # | Repo | Lines a year ago | Lines now | Growth | Directory that grew most |
-|--:|---|--:|--:|--:|---|
-{% for r in d.repos %}| {{ forloop.index }} | [{{ r.repo }}]({{ r.url }}) | {% if r.lines_then %}{{ r.lines_then | intcomma }}{% else %}-{% endif %} | {{ r.lines_now | intcomma }} | {% if r.growth_pct %}{% if r.growth_pct > 0 %}+{% endif %}{{ r.growth_pct | round: 1 }}%{% else %}new{% endif %} | {% if r.top_dir %}`{{ r.top_dir }}` (+{{ r.top_dir_growth | intcomma }}){% else %}-{% endif %} |
-{% endfor %}
+<style>
+  .bi { width: 100%; font-variant-numeric: tabular-nums; }
+  .bi td, .bi th { padding: .45rem .5rem; vertical-align: top; }
+  .bi .n { text-align: right; white-space: nowrap; }
+  .bi .repo a { overflow-wrap: anywhere; }
+  .bi .sub, .bi .s { display: none; }
+  .bi .sub { font-size: .8em; opacity: .75; overflow-wrap: anywhere; }
+  @media (max-width: 576px) {
+    .bi { font-size: .82rem; }
+    .bi td, .bi th { padding: .4rem .25rem; }
+    .bi .dir, .bi .f { display: none; }
+    .bi .s { display: inline; }
+    .bi .sub { display: block; }
+  }
+</style>
+
+<table class="bi">
+<thead><tr>
+<th class="n">#</th><th>Repo</th>
+<th class="n"><span class="f">Lines a year ago</span><span class="s">Year ago</span></th>
+<th class="n"><span class="f">Lines now</span><span class="s">Now</span></th>
+<th class="n">Growth</th><th class="dir">Directory that grew most</th>
+</tr></thead>
+<tbody>
+{% for r in d.repos %}<tr>
+<td class="n">{{ forloop.index }}</td>
+<td class="repo"><a href="{{ r.url }}">{{ r.repo }}</a>{% if r.top_dir %}<span class="sub">grew most: <code>{{ r.top_dir }}</code> +{{ r.top_dir_growth | short }}</span>{% endif %}</td>
+<td class="n">{% if r.lines_then %}<span class="f">{{ r.lines_then | intcomma }}</span><span class="s">{{ r.lines_then | short }}</span>{% else %}-{% endif %}</td>
+<td class="n"><span class="f">{{ r.lines_now | intcomma }}</span><span class="s">{{ r.lines_now | short }}</span></td>
+<td class="n">{% if r.growth_pct %}{% if r.growth_pct > 0 %}+{% endif %}<span class="f">{{ r.growth_pct | round: 1 }}</span><span class="s">{{ r.growth_pct | round }}</span>%{% else %}new{% endif %}</td>
+<td class="dir">{% if r.top_dir %}<code>{{ r.top_dir }}</code> (+{{ r.top_dir_growth | intcomma }}){% else %}-{% endif %}</td>
+</tr>
+{% endfor %}</tbody>
+</table>
+
 {% if d.repos.size == 0 %}
 _Not counted yet._
 {% endif %}
