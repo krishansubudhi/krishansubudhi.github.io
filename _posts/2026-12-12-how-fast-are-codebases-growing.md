@@ -30,7 +30,7 @@ It prints the size then and now, a weekly table and the files that grew
 most. It counts the way `ratchet check` does (non-blank lines, or tokens),
 so its numbers will not match the table below exactly.
 
-![Source lines indexed to 2025-01-01 = 100](/assets/bloat-index/code-growth.svg)
+![Source lines indexed to 2025-01-01 = 100](/assets/bloat-index/code-growth.svg){: width="760" height="420" }
 
 ## Results
 
