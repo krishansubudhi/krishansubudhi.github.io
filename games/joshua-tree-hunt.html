@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tell the Joshua trees from the cacti."><link rel="icon" type="image/png" sizes="192x192" href="/games/icons/icon-192.png"><title>Joshua Tree Hunt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3b974;color:#372522;font:700 18px ui-rounded,system-ui,sans-serif}
+main{width:min(100%,620px);margin:auto;padding:20px clamp(12px,4vw,32px) 28px;text-align:center;position:relative}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 84% 12%,#ffe9aa 0 28px,transparent 29px),linear-gradient(164deg,transparent 48%,#e59461 48% 65%,#f7ce91 65%)}
+h1{margin:0;font-size:clamp(30px,8vw,50px);line-height:1.02;letter-spacing:-.04em}
+#progress{margin:14px auto;color:#543336;letter-spacing:.33em;font-size:21px}
+#clue{margin:5px 0 12px;font-size:clamp(21px,5vw,28px)}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.tile{display:grid;place-items:center;align-content:center;gap:5px;min-height:130px;padding:8px 4px;background:#fff1ca;border:2px solid #713e38;border-radius:23px;box-shadow:0 4px #713e38}
+.tile:active{transform:translateY(3px);box-shadow:0 1px #713e38}
+.tile:focus-visible,#again:focus-visible,#hear:focus-visible{outline:3px solid #263843;outline-offset:3px}
+.tile.found{background:#e6efb8}
+.tile:disabled{opacity:1;cursor:default}
+.name{font-size:clamp(14px,4vw,18px)}
+.plant{height:82px;width:88px;position:relative;pointer-events:none}
+.plant i,.plant b,.plant em,.plant s{position:absolute;display:block}
+.tree i{bottom:3px;left:40px;width:11px;height:55px;border-radius:6px 6px 3px 3px;background:#79513c}
+.tree b,.tree em{bottom:29px;width:10px;height:37px;border-radius:8px;background:#79513c;transform:rotate(-41deg);left:29px}
+.tree em{transform:rotate(44deg);left:50px;bottom:39px}
+.tree s{width:31px;height:32px;left:40px;top:2px;background:#357449;box-shadow:-31px 13px #407e4d,18px 21px #407e4d;clip-path:none;border-radius:49% 47% 40% 45%;transform:rotate(-10deg)}
+.tree s:after{content:"";position:absolute;inset:-6px;background:repeating-conic-gradient(#376b3e 0 12deg,transparent 13deg 29deg);border-radius:50%;z-index:-1}
+.cactus i,.cactus b,.cactus em{background:repeating-linear-gradient(90deg,#2f7659 0 5px,#4e9771 5px 8px);border:2px solid #215d47;border-radius:15px 15px 10px 10px;width:29px;height:69px;left:30px;bottom:5px}
+.cactus b{width:20px;height:40px;left:11px;bottom:22px;transform:rotate(-24deg)}
+.cactus em{width:19px;height:37px;left:57px;bottom:30px;transform:rotate(23deg)}
+.cactus s{left:41px;top:4px;width:10px;height:10px;border-radius:50%;background:#f198a2;box-shadow:-4px -3px #f198a2,5px -3px #f198a2,1px -7px #f198a2}
+#feedback{min-height:27px;margin:14px 0 8px;color:#593930;font-size:16px}
+#again,#hear{border:1px solid #713e38;background:#fff1ca;border-radius:18px;padding:11px 15px}
+#again{background:#315f45;color:#fff7db;font-size:21px}
+[hidden]{display:none!important}
+@media(min-width:500px){.tile{min-height:145px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+  <h1>Joshua Tree Hunt</h1>
+  <p id="progress" aria-label="Zero of six plants spotted"></p>
+  <p id="clue"></p>
+  <div id="board" aria-label="Plants to choose from"></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <button id="hear" type="button">Hear the clue</button>
+  <button id="again" type="button" hidden>Play again</button>
+  <p><a href="/games/" style="color:inherit">🏠 All games</a></p>
+</main>
+<script>
+(() => {
+  const total = 6;
+  const names = {tree: "Joshua tree", cactus: "cactus"};
+  const board = document.querySelector("#board");
+  const clue = document.querySelector("#clue");
+  const progress = document.querySelector("#progress");
+  const feedback = document.querySelector("#feedback");
+  const again = document.querySelector("#again");
+  const hear = document.querySelector("#hear");
+  let round = 0, target, locked = false;
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const message = new SpeechSynthesisUtterance(text);
+    message.rate = .86;
+    speechSynthesis.speak(message);
+  }
+  function draw() {
+    progress.textContent = "★".repeat(round) + "☆".repeat(total - round);
+    progress.setAttribute("aria-label", round + " of " + total + " plants spotted");
+    board.replaceChildren();
+    if (round === total) {
+      clue.textContent = "You spotted all six!";
+      again.hidden = false;
+      hear.hidden = true;
+      return;
+    }
+    target = round % 2 ? "cactus" : "tree";
+    clue.textContent = "Find a " + names[target] + "!";
+    hear.hidden = !("speechSynthesis" in window);
+    const plants = ["tree", "cactus", "tree", "cactus"];
+    for (let i = plants.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [plants[i], plants[j]] = [plants[j], plants[i]];
+    }
+    for (const plant of plants) {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile";
+      tile.dataset.plant = plant;
+      tile.innerHTML = '<span class="plant ' + plant + '" aria-hidden="true"><i></i><b></b><em></em><s></s></span><span class="name">' + names[plant] + "</span>";
+      tile.addEventListener("click", () => {
+        if (locked) return;
+        if (plant !== target) {
+          feedback.textContent = plant === "tree" ? "Look for the cactus with round arms." : "Look for the tree with leafy branches.";
+          return;
+        }
+        locked = true;
+        tile.classList.add("found");
+        feedback.textContent = "You found it!";
+        round++;
+        setTimeout(() => {
+          locked = false;
+          feedback.textContent = round === total ? "Great spotting!" : "";
+          draw();
+        }, 430);
+      });
+      board.append(tile);
+    }
+  }
+  hear.addEventListener("click", () => speak(clue.textContent));
+  again.addEventListener("click", () => {
+    round = 0;
+    feedback.textContent = "";
+    again.hidden = true;
+    draw();
+    board.querySelector("button").focus({preventScroll:true});
+  });
+  draw();
+})();
+</script>
+<script src="/games/register.js"></script>
+</html>
