@@ -1,123 +1,46 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tell the Joshua trees from the cacti."><link rel="icon" type="image/png" sizes="192x192" href="/games/icons/icon-192.png"><title>Joshua Tree Hunt</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3b974;color:#372522;font:700 18px ui-rounded,system-ui,sans-serif}
-main{width:min(100%,620px);margin:auto;padding:20px clamp(12px,4vw,32px) 28px;text-align:center;position:relative}
-main:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 84% 12%,#ffe9aa 0 28px,transparent 29px),linear-gradient(164deg,transparent 48%,#e59461 48% 65%,#f7ce91 65%)}
-h1{margin:0;font-size:clamp(30px,8vw,50px);line-height:1.02;letter-spacing:-.04em}
-#progress{margin:14px auto;color:#543336;letter-spacing:.33em;font-size:21px}
-#clue{margin:5px 0 12px;font-size:clamp(21px,5vw,28px)}
-#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-.tile{display:grid;place-items:center;align-content:center;gap:5px;min-height:130px;padding:8px 4px;background:#fff1ca;border:2px solid #713e38;border-radius:23px;box-shadow:0 4px #713e38}
-.tile:active{transform:translateY(3px);box-shadow:0 1px #713e38}
-.tile:focus-visible,#again:focus-visible,#hear:focus-visible{outline:3px solid #263843;outline-offset:3px}
-.tile.found{background:#e6efb8}
-.tile:disabled{opacity:1;cursor:default}
-.name{font-size:clamp(14px,4vw,18px)}
-.plant{height:82px;width:88px;position:relative;pointer-events:none}
-.plant i,.plant b,.plant em,.plant s{position:absolute;display:block}
-.tree i{bottom:3px;left:40px;width:11px;height:55px;border-radius:6px 6px 3px 3px;background:#79513c}
-.tree b,.tree em{bottom:29px;width:10px;height:37px;border-radius:8px;background:#79513c;transform:rotate(-41deg);left:29px}
-.tree em{transform:rotate(44deg);left:50px;bottom:39px}
-.tree s{width:31px;height:32px;left:40px;top:2px;background:#357449;box-shadow:-31px 13px #407e4d,18px 21px #407e4d;clip-path:none;border-radius:49% 47% 40% 45%;transform:rotate(-10deg)}
-.tree s:after{content:"";position:absolute;inset:-6px;background:repeating-conic-gradient(#376b3e 0 12deg,transparent 13deg 29deg);border-radius:50%;z-index:-1}
-.cactus i,.cactus b,.cactus em{background:repeating-linear-gradient(90deg,#2f7659 0 5px,#4e9771 5px 8px);border:2px solid #215d47;border-radius:15px 15px 10px 10px;width:29px;height:69px;left:30px;bottom:5px}
-.cactus b{width:20px;height:40px;left:11px;bottom:22px;transform:rotate(-24deg)}
-.cactus em{width:19px;height:37px;left:57px;bottom:30px;transform:rotate(23deg)}
-.cactus s{left:41px;top:4px;width:10px;height:10px;border-radius:50%;background:#f198a2;box-shadow:-4px -3px #f198a2,5px -3px #f198a2,1px -7px #f198a2}
-#feedback{min-height:27px;margin:14px 0 8px;color:#593930;font-size:16px}
-#again,#hear{border:1px solid #713e38;background:#fff1ca;border-radius:18px;padding:11px 15px}
-#again{background:#315f45;color:#fff7db;font-size:21px}
-[hidden]{display:none!important}
-@media(min-width:500px){.tile{min-height:145px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style>
-<main>
-  <h1>Joshua Tree Hunt</h1>
-  <p id="progress" aria-label="Zero of six plants spotted"></p>
-  <p id="clue"></p>
-  <div id="board" aria-label="Plants to choose from"></div>
-  <p id="feedback" role="status" aria-live="polite"></p>
-  <button id="hear" type="button">Hear the clue</button>
-  <button id="again" type="button" hidden>Play again</button>
-  <p><a href="/games/" style="color:inherit">🏠 All games</a></p>
-</main>
-<script>
-(() => {
-  const total = 6;
-  const names = {tree: "Joshua tree", cactus: "cactus"};
-  const board = document.querySelector("#board");
-  const clue = document.querySelector("#clue");
-  const progress = document.querySelector("#progress");
-  const feedback = document.querySelector("#feedback");
-  const again = document.querySelector("#again");
-  const hear = document.querySelector("#hear");
-  let round = 0, target, locked = false;
-  function speak(text) {
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const message = new SpeechSynthesisUtterance(text);
-    message.rate = .86;
-    speechSynthesis.speak(message);
-  }
-  function draw() {
-    progress.textContent = "★".repeat(round) + "☆".repeat(total - round);
-    progress.setAttribute("aria-label", round + " of " + total + " plants spotted");
-    board.replaceChildren();
-    if (round === total) {
-      clue.textContent = "You spotted all six!";
-      again.hidden = false;
-      hear.hidden = true;
-      return;
-    }
-    target = round % 2 ? "cactus" : "tree";
-    clue.textContent = "Find a " + names[target] + "!";
-    hear.hidden = !("speechSynthesis" in window);
-    const plants = ["tree", "cactus", "tree", "cactus"];
-    for (let i = plants.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [plants[i], plants[j]] = [plants[j], plants[i]];
-    }
-    for (const plant of plants) {
-      const tile = document.createElement("button");
-      tile.type = "button";
-      tile.className = "tile";
-      tile.dataset.plant = plant;
-      tile.innerHTML = '<span class="plant ' + plant + '" aria-hidden="true"><i></i><b></b><em></em><s></s></span><span class="name">' + names[plant] + "</span>";
-      tile.addEventListener("click", () => {
-        if (locked) return;
-        if (plant !== target) {
-          feedback.textContent = plant === "tree" ? "Look for the cactus with round arms." : "Look for the tree with leafy branches.";
-          return;
-        }
-        locked = true;
-        tile.classList.add("found");
-        feedback.textContent = "You found it!";
-        round++;
-        setTimeout(() => {
-          locked = false;
-          feedback.textContent = round === total ? "Great spotting!" : "";
-          draw();
-        }, 430);
-      });
-      board.append(tile);
-    }
-  }
-  hear.addEventListener("click", () => speak(clue.textContent));
-  again.addEventListener("click", () => {
-    round = 0;
-    feedback.textContent = "";
-    again.hidden = true;
-    draw();
-    board.querySelector("button").focus({preventScroll:true});
-  });
-  draw();
-})();
-</script>
-<script src="/games/register.js"></script>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="description" content="Desert animals pop out from behind the Joshua trees. Tap to catch them. No reading needed."><link rel="icon" type="image/png" sizes="192x192" href="/games/icons/icon-192.png"><title>Joshua Tree Peekaboo</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f79256}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#h{position:fixed;left:12px;top:12px;width:56px;height:56px;border-radius:50%;background:#fff;font-size:28px;display:grid;place-items:center;text-decoration:none;z-index:2;box-shadow:0 4px 0 #0003}</style></head><body><a id="h" href="/games/" aria-label="All games">🏠</a><canvas id="c" aria-label="Tap the animals that pop out from behind the desert plants"></canvas><script>(()=>{
+const cv=document.getElementById('c'),c=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),TAU=6.2832;let W,H,U,ac,last=0,lvl=0,spots=[],got=[],bits=[],fly=[],drive=0,next=1,taps=0,shake=0,T=0;
+const Z=[['🐰','Bunny!'],['🦎','Lizard!'],['🦉','Owl!'],['🐢','Tortoise!'],['🦊','Fox!'],['🐍','Snake!'],['🦖','Dinosaur!'],['🐿️','Squirrel!'],['🦅','Eagle!']];
+const SKY=[['#ff7b54','#ffd56b','#e9a15b','#c97b3d'],['#101a4a','#5b3f8c','#6d5a8f','#4b3c70'],['#39a9e0','#c9efff','#f0c27b','#d79a4e'],['#ff5d8f','#ffc09f','#d98e73','#a85f52']];
+function snd(f,t,type='sine',v=.2,to){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.3;speechSynthesis.speak(u)}catch(e){}}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;U=Math.min(W/390,H/700);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);place()}
+function place(){spots.forEach((s,i)=>{const r=i>>1;s.x=W*((i%2?.74:.27)+(r%2?.03:-.03));s.y=H*[.39,.58,.77][r];s.k=U*[.85,1.02,1.2][r]})}
+function level(){spots=[0,1,2,3,4,5].map(i=>({cactus:(i+lvl)%3===2,a:null,up:0,t:0,w:0,ph:R(0,6)}));place();got=[];fly=[];drive=0;next=.7}
+const need=()=>Math.min(5+lvl,8),stay=()=>Math.max(1.1,2.6-lvl*.25);
+function burst(x,y,n,cols){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(50,330);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,l:R(.5,1.1),r:R(3,8),c:cols[i%cols.length]})}}
+function pop(s){s.a=Z[Math.floor(Math.random()*Z.length)];s.t=stay();s.side=Math.random()<.5?-1:1;snd(420,.18,'sine',.12,760)}
+cv.addEventListener('pointerdown',e=>{const x=e.clientX,y=e.clientY;taps++;if(taps===1)say('Peekaboo! Catch the animals!');if(drive)return;
+ let b=null,bd=1e9;for(const s of spots)if(s.a&&s.up>.25){const p=head(s),d=Math.hypot(p.x-x,p.y-y);if(d<62*s.k&&d<bd){bd=d;b=s}}
+ if(b){const p=head(b);fly.push({a:b.a,x:p.x,y:p.y,x0:p.x,y0:p.y,t:0,n:got.length+fly.length});burst(p.x,p.y,24,['#ffe066','#fff','#ff6b6b','#4dd4ac']);b.a=null;b.up=0;b.w=.5;snd(520,.12,'triangle',.25,1050);setTimeout(()=>snd(900,.16,'triangle',.22,1500),90);say(fly.at(-1).a[1]);try{navigator.vibrate(30)}catch(_){}return}
+ for(const s of[...spots].reverse())if(Math.abs(x-s.x)<55*s.k&&y<s.y+12&&y>s.y-125*s.k){s.w=.7;if(s.cactus){s.ouch=1;shake=8;snd(260,.35,'sawtooth',.14,90);say('Ouch! Prickly!');burst(s.x,s.y-60*s.k,12,['#eaffd0','#8ac926'])}else{snd(180,.2,'triangle',.2,120);burst(s.x,s.y-95*s.k,10,['#6a994e','#a7c957']);if(!s.a&&Math.random()<.45&&got.length+fly.length<need())pop(s)}return}
+ burst(x,y,6,['#ffe8b8']);snd(300,.08,'sine',.08)});
+const head=s=>({x:s.x+s.side*24*s.k*s.up,y:s.y-(48+92*s.up)*s.k});
+function em(t,x,y,z,r=0,f=1){c.save();c.translate(x,y);c.rotate(r);c.scale(f,1);c.font=z+'px "Apple Color Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(t,0,0);c.restore()}
+function ball(x,y,r,w){for(let i=0;i<22;i++){const a=i/22*TAU+w;c.fillStyle=i%2?'#386641':'#6a994e';c.beginPath();c.moveTo(x+Math.cos(a-.2)*r*.45,y+Math.sin(a-.2)*r*.45);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.lineTo(x+Math.cos(a+.2)*r*.45,y+Math.sin(a+.2)*r*.45);c.fill()}c.fillStyle='#588b46';c.beginPath();c.arc(x,y,r*.55,0,TAU);c.fill()}
+function face(y,ouch,t,g=9){const bl=(t%4)<.13;c.fillStyle='#fff';for(const x of[-g,g]){c.beginPath();c.ellipse(x,y,6.5,bl?1:6.5,0,0,TAU);c.fill()}if(!bl){c.fillStyle='#222';for(const x of[-g,g]){c.beginPath();c.arc(x+Math.sin(t)*2,y,3,0,TAU);c.fill()}}c.strokeStyle='#222';c.lineWidth=2.5;c.beginPath();ouch?c.arc(0,y+14,4.5,0,TAU):c.arc(0,y+7,7,.3,2.84);c.stroke()}
+function plant(s,t){const w=s.w>0?Math.sin(s.w*45)*.12*s.w*2:Math.sin(t*1.3+s.ph)*.02;c.save();c.translate(s.x,s.y);c.scale(s.k,s.k);c.fillStyle='#0002';c.beginPath();c.ellipse(0,3,52,10,0,0,TAU);c.fill();c.rotate(w);c.lineCap='round';c.lineJoin='round';
+ if(s.cactus){for(const[col,l]of[['#1b6b47',36],['#2fa36b',29]]){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.moveTo(0,-14);c.lineTo(0,-84);c.stroke();c.lineWidth=l*.6;c.beginPath();c.moveTo(-6,-38);c.lineTo(-36,-42);c.lineTo(-36,-70);c.moveTo(6,-30);c.lineTo(36,-34);c.lineTo(36,-60);c.stroke()}c.strokeStyle='#eaffd0';c.lineWidth=1.6;for(let i=0;i<7;i++){c.beginPath();c.moveTo(-17,-20-i*11);c.lineTo(-24,-23-i*11);c.moveTo(17,-20-i*11);c.lineTo(24,-23-i*11);c.stroke()}c.fillStyle='#ff5d9e';for(let i=0;i<5;i++){c.beginPath();c.arc(Math.cos(i*1.257)*7,-104+Math.sin(i*1.257)*6,6,0,TAU);c.fill()}c.fillStyle='#ffe066';c.beginPath();c.arc(0,-104,4,0,TAU);c.fill();face(-68,s.w>0,t+s.ph,7)}
+ else{for(const[col,l]of[['#5e3b22',24],['#8a5a36',17]]){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.moveTo(0,-6);c.lineTo(0,-54);c.stroke();c.lineWidth=l*.7;c.beginPath();c.moveTo(0,-50);c.lineTo(-30,-78);c.moveTo(0,-50);c.lineTo(31,-74);c.moveTo(0,-50);c.lineTo(2,-94);c.stroke()}const q=Math.sin(t*2+s.ph)*.08;ball(-34,-84,25,q);ball(35,-80,25,-q);ball(2,-102,28,q);face(-36,s.w>0,t+s.ph,7)}c.restore()}
+function jeep(x,y,k,t){c.save();c.translate(x,y+Math.sin(t*(drive?30:4))*(drive?2.5:1));c.scale(k,k);got.forEach((a,i)=>em(a[0],-78+i*23,-44-Math.abs(Math.sin(t*5+i))*9,34));
+ c.fillStyle='#e63946';c.beginPath();c.roundRect(-108,-30,216,36,10);c.fill();c.fillStyle='#ffd166';c.fillRect(-108,-16,216,7);c.strokeStyle='#333';c.lineWidth=5;c.beginPath();c.moveTo(88,-30);c.lineTo(76,-62);c.stroke();c.fillStyle='#fff7c2';c.beginPath();c.arc(103,-20,7,0,TAU);c.fill();
+ for(const w of[-66,66]){c.save();c.translate(w,8);c.rotate(drive?t*14:0);c.fillStyle='#222';c.beginPath();c.arc(0,0,20,0,TAU);c.fill();c.fillStyle='#ddd';c.beginPath();c.arc(0,0,9,0,TAU);c.fill();c.fillStyle='#777';c.fillRect(-9,-2,18,4);c.restore()}
+ for(let i=0;i<need();i++){c.fillStyle=i<got.length?'#ffe066':'#0005';c.beginPath();c.arc((i-(need()-1)/2)*15,-1,5,0,TAU);c.fill()}c.restore()}
+function loop(ts){const t=ts/1000,dt=Math.min(.04,t-last);last=t;T=t;
+ if(!drive){next-=dt;const act=spots.filter(s=>s.a).length;if(next<0&&got.length+fly.length<need()){if(act<Math.min(1+Math.ceil(lvl/2),3)){const f=spots.filter(s=>!s.a);pop(f[Math.floor(R(0,f.length))])}next=R(.45,1.1)}}
+ for(const s of spots){s.w-=dt;if(s.a){s.t-=dt;s.up+=((s.t>.25?1:0)-s.up)*Math.min(1,dt*11);if(s.t<0){s.a=null;s.up=0}}}
+ const jy=H-34*U,jx=drive?W/2+Math.pow(drive,2.2)*W*.55:W/2;
+ for(const f of fly){f.t+=dt*1.5;const p=Math.min(1,f.t),tx=W/2+(-78+f.n*23)*U,ty=jy-44*U;f.x=f.x0+(tx-f.x0)*p;f.y=f.y0+(ty-f.y0)*p-Math.sin(p*3.14)*130*U;if(p===1){got.push(f.a);snd(330+got.length*70,.2,'triangle',.25);burst(tx,ty,8,['#ffe066','#fff'])}}fly=fly.filter(f=>f.t<1);
+ if(!drive&&got.length>=need()){drive=.01;[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.25),i*110));say('Yay! You caught them all! Beep beep!');for(let i=0;i<6;i++)setTimeout(()=>{burst(R(40,W-40),R(80,H*.5),34,['#ff595e','#ffca3a','#8ac926','#4cc9f0','#fff']);snd(120,.25,'square',.08,50)},400+i*300)}
+ if(drive){drive+=dt*.6;if(drive>2.1){lvl++;level();say(['','Night time! Peekaboo!','Good morning! Faster now!','Super fast!'][lvl%4]||'Again!')}}
+ const k=SKY[lvl%4];c.save();shake*=.86;c.translate(R(-shake,shake),R(-shake,shake));let g=c.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,k[0]);g.addColorStop(1,k[1]);c.fillStyle=g;c.fillRect(-20,-20,W+40,H+40);
+ if(lvl%4===1){c.fillStyle='#fff';for(let i=0;i<50;i++){c.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.5+i));c.beginPath();c.arc((i*83)%W,(i*47)%(H*.26),1.6,0,TAU);c.fill()}c.globalAlpha=1;em('🌙',W*.8,H*.09,50*U)}else em('🌞',W*.8,H*.09,60*U,Math.sin(t)*.15);
+ c.fillStyle=k[3];for(let i=0;i<6;i++){c.beginPath();c.ellipse(W*i/5,H*.3,W*.16,H*(.05+(i*7%4)*.012),0,0,TAU);c.fill()}g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,k[2]);g.addColorStop(1,k[3]);c.fillStyle=g;c.fillRect(-20,H*.3,W+40,H);
+ for(const s of spots){if(s.a){const p=head(s);em(s.a[0],p.x,p.y,62*s.k*(.5+.5*s.up),Math.sin(t*9)*.13,s.side)}plant(s,t)}
+ if(!taps){const s=spots.find(s=>s.a&&s.up>.8);if(s){const p=head(s);em('👆',p.x+8,p.y+48*s.k+Math.sin(t*9)*9,46*U)}}
+ jeep(jx,jy,U,t);for(const f of fly)em(f.a[0],f.x,f.y,52*U,f.t*9);
+ bits=bits.filter(b=>(b.l-=dt)>0);for(const b of bits){b.vy+=420*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;c.globalAlpha=Math.min(1,b.l*2);c.fillStyle=b.c;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.fill()}c.globalAlpha=1;c.restore();requestAnimationFrame(loop)}
+level();size();addEventListener('resize',size);
+requestAnimationFrame(loop)})()</script><script src="/games/register.js"></script></body></html>

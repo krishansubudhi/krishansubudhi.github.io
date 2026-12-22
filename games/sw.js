@@ -1,8 +1,9 @@
 // Offline cache for /games/. Bump VERSION whenever any file below changes.
-const VERSION = 'games-v22';
+const VERSION = 'games-v23';
 const FILES = [
   '/games/',
   '/games/index.html',
+  '/games/number-blaster.html',
   '/games/monster-cars.html',
   '/games/color-mixer.html',
   '/games/joshua-tree-hunt.html',
