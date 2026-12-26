@@ -13,8 +13,6 @@ It was 8:51 at night in India. My mom texted: "I'm not feeling well."
 
 In the US it was 7:21 in the morning. She hadn't texted me. She had texted my AI.
 
-![A house in India and a house in the US joined by a dotted line of messages](/assets/my-mom-told-my-ai-she-wasnt-feeling-well/two-homes.svg)
-
 I'm Krishan. My mom lives in India, and her son moved to exactly the wrong time zone. When she sits down for dinner, I'm just waking up.
 
 I miss her. I feel guilty about being this far away.
