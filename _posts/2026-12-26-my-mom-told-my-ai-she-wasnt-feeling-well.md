@@ -4,7 +4,7 @@ author: krishan
 layout: post
 categories: agents
 date: 2026-12-26 05:40:00 -0800
-title: "My mom told my AI she wasn't feeling well"
+title: "The AI that books doctors and fixes the TV for my mom, half a world away"
 description: "My mom is in India and I'm in the US. A few weeks ago I added an AI assistant to a WhatsApp chat with her. It speaks Odia, books the doctor, and nudges me to call."
 image: /assets/my-mom-told-my-ai-she-wasnt-feeling-well/preview.png
 ---
