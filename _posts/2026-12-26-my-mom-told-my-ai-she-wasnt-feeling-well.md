@@ -31,7 +31,7 @@ Then it came for me. The best thing now, it said, was a call from me before she 
 
 While Mom rested, Paakhe booked an eye doctor on Practo for the next morning. I wanted someone to come to her instead, so she wouldn't have to travel. The next day an eye care team saw her at home.
 
-![Timeline: she says she is unwell, eye team at home the next day, medicine arrives the day after](/assets/my-mom-told-my-ai-she-wasnt-feeling-well/that-week.svg)
+![Timeline: she says she is unwell, eye team at home the next day, medicine arrives the day after](/assets/my-mom-told-my-ai-she-wasnt-feeling-well/that-week.png)
 
 It was nothing serious. Paakhe ordered the medicine from Apollo, and the next evening Mom wrote to say it had come.
 
@@ -45,7 +45,7 @@ When her bedroom TV stopped working, it told her which input to pick. The next m
 
 On Christmas Day Mom told Paakhe she wanted to eat something tasty.
 
-![Chat: Mom says in Odia that she feels like eating something tasty, Paakhe suggests a rice bowl, Mom says to check with her son and order](/assets/my-mom-told-my-ai-she-wasnt-feeling-well/dinner-plan.svg)
+![Chat: Mom says in Odia that she feels like eating something tasty, Paakhe suggests a rice bowl, Mom says to check with her son and order](/assets/my-mom-told-my-ai-she-wasnt-feeling-well/dinner-plan.png)
 
 *Illustration. The chat was in Odia and is reworded here.*
 
