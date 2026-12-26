@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <rect width="760" height="400" rx="14" fill="#ffffff" stroke="#d9dde3"/>
   <text x="30" y="42" font-size="20" font-weight="700" fill="#1c2430">Same four cases, with the hint and blind</text>
   <text x="30" y="66" font-size="14" fill="#55606e">Expectations passed, out of 3 or 4 per case.</text>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <rect width="760" height="330" rx="14" fill="#ffffff" stroke="#d9dde3"/>
   <text x="30" y="42" font-size="20" font-weight="700" fill="#1c2430">The folder the agent worked in</text>
 
