@@ -63,7 +63,7 @@ Another morning she told it she missed her son. It told me that too.
 
 Paakhe can book the doctor, sort out the TV and send dinner. It can't be her son. That job is still mine.
 
-This is my small attempt to keep her company. It has one user, my mom. I want to see if it can help other families with parents far away, in their own language.
+This is my small attempt to keep her company. It has one user, my mom. I want to see if it can help other families with parents far away, in their own language. If you'd like to try it when it opens, you can join the early list at [paakhe.app](https://paakhe.app).
 
 What do your parents not tell you, because they don't want to bother you?
 
